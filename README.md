@@ -18,7 +18,9 @@
 | --- | --- |
 | `images/logo.png` | Πάνω αριστερά σε κάθε σελίδα |
 | `images/eikonidio.png` | Εικονίδιο στην καρτέλα του browser |
-| `images/koinopoiisi.png` | Εικόνα όταν μοιράζεται το site (θα συνδεθεί όταν υπάρχει domain) |
+| `images/koinopoiisi.jpg` | Εικόνα όταν μοιράζεται το site σε Facebook, Viber κ.λπ. |
+
+Η διεύθυνση του site (`https://tsiakalos-afk.github.io/krystallopigi-site/`) είναι γραμμένη στην αρχή κάθε σελίδας, στα `canonical`, `og:url` και `og:image`, και στα στοιχεία της επιχείρησης στο `index.html`. Αν αποκτήσεις δικό σου domain, άλλαξέ την παντού.
 
 Στον φάκελο `images/mine` είναι τα μεγάλα αρχεία: `logo-neo.png` (ολόκληρο το λογότυπο), `profil-stagona.png` (τετράγωνο, για Instagram και Google) και `logo.JPG` (το παλιό). Ο υποφάκελος `gia-ektyposi` έχει τα αρχεία vector για ρούχα και αυτοκίνητο. Το site δεν τα χρησιμοποιεί, οπότε δεν χρειάζεται να ανέβουν στο GitHub.
 
