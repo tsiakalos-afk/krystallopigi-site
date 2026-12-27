@@ -2,7 +2,7 @@
 <path d="M20 116q1.35 27.125 0.675 54.25M31 116q-3.6 24.875 -1.8 49.75M42 116q0.45 24.875 0.225 49.75M53 116q0.45 26 0.225 52M64 116q3.6 24.875 1.8 49.75M75 116q0.9 24.875 0.45 49.75M86 116q-4.05 24.875 -2.025 49.75M97 116q-4.05 26 -2.025 52M108 116q-3.15 24.875 -1.575 49.75M119 116q-2.25 26 -1.125 52M130 116q-2.7 26 -1.35 52M141 116q-4.5 27.125 -2.25 54.25M152 116q-0.9 24.875 -0.45 49.75M163 116q0.9 24.875 0.45 49.75M174 116q-2.7 24.875 -1.35 49.75M185 116q-0.45 27.125 -0.225 54.25M196 116q-3.15 24.875 -1.575 49.75" fill="none" stroke="#DCCDB0" stroke-width="4.5" stroke-linecap="round"/><path d="M0 10H320V118H0Z" fill="#5D8A6E"/><path d="M0 10H320V20H0ZM0 88H320V96H0Z" fill="#EFE5D2"/><path d="M0 104H320V118H0Z" fill="#D8B27E"/>
 <g fill="#EFE5D2"><path d="M50 30L76 54 50 78 24 54ZM124 30L150 54 124 78 98 54ZM198 30L224 54 198 78 172 54ZM272 30L298 54 272 78 246 54Z"/></g>
 <g fill="#CF9C86"><path d="M50 42L63 54 50 66 37 54ZM124 42L137 54 124 66 111 54ZM198 42L211 54 198 66 185 54ZM272 42L285 54 272 66 259 54Z"/></g>
-<path d="M214 104l6 14M226 104l6 14M238 104l6 14M250 104l6 14" stroke="#3F6B52" stroke-width="3" stroke-linecap="round"/>
+<path d="M214 104l6 14M226 104l6 14M238 104l6 14M250 104l6 14" stroke="#4e6e5c" stroke-width="3" stroke-linecap="round"/>
 <path d="M256 118C262 160 214 150 226 176S290 190 290 158" fill="none" stroke="#CF9C86" stroke-width="3.500" stroke-linecap="round"/>
 <path d="M312 122L262 188" stroke="#7D8C84" stroke-width="6" stroke-linecap="round"/><path d="M307 129L300 138" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>
 </svg>

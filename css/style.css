@@ -7,12 +7,24 @@
   --lefko-2: #f3ede1;        /* λίγο πιο σκούρο θερμό λευκό */
   --prasino: #cfe0ca;        /* απαλό παστέλ πράσινο */
   --prasino-anoixto: #e6efe2;
-  --prasino-skouro: #3f6b52; /* κουμπιά και σύνδεσμοι */
-  --prasino-hover: #315642;
+  --prasino-skouro: #4e6e5c; /* απαλό σκούρο πράσινο: κουμπιά, υποσέλιδο, σύνδεσμοι */
+  --prasino-hover: #415d4d;
   --keimeno: #24382e;
   --keimeno-2: #465a4f;
   --grammi: #d9e2d3;
   --plai: max(20px, 5vw);    /* περιθώριο αριστερά και δεξιά */
+}
+
+/* ---------- Γράμματα (Commissioner), από τον φάκελο fonts ---------- */
+@font-face {
+  font-family: "Commissioner"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url("../fonts/commissioner-greek.woff2") format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: "Commissioner"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url("../fonts/commissioner-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -25,16 +37,21 @@ body {
   color: var(--keimeno);
   font: 400 1.125rem/1.6 "Commissioner", "Segoe UI", Roboto, Arial, sans-serif;
   overflow-x: clip;
+  overflow-wrap: break-word;
 }
 
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
+picture { display: contents; }
+source { display: none; }
 a { color: inherit; }
 p { margin: 0; max-width: 34em; text-wrap: pretty; }
 
 h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-h1 { font-size: clamp(2.4rem, 5.2vw, 4.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; }
-h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 750; }
+/* Τα min(…, 100vw…) παρακάτω κρατάνε τους τίτλους, τα τηλέφωνα και τα κουμπιά μέσα στην οθόνη
+   όταν ο επισκέπτης έχει μεγάλα γράμματα ή μεγέθυνση. Σε κανονικό μέγεθος δεν αλλάζουν κάτι. */
+h1 { font-size: min(clamp(2.4rem, 5.2vw, 4.5rem), calc((100vw - 2 * var(--plai)) / 7.9)); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; }
+h2 { font-size: min(clamp(1.9rem, 3.6vw, 3rem), calc((100vw - 2 * var(--plai)) / 7.9)); font-weight: 750; }
 h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 
 :focus-visible { outline: 3px solid var(--prasino-skouro); outline-offset: 3px; border-radius: 4px; }
@@ -56,7 +73,7 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
   min-height: 60px; padding: .7em 1.5em;
   background: var(--prasino-skouro); color: #fff;
   border-radius: 14px; text-decoration: none;
-  font-size: 1.25rem; font-weight: 700; white-space: nowrap;
+  font-size: min(1.25rem, calc((100vw - 2 * var(--plai)) / 14.95)); font-weight: 700; white-space: nowrap;
   transition: background-color .2s;
 }
 .koumpi:hover { background: var(--prasino-hover); }
@@ -84,18 +101,32 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 }
 
 /* ---------- Αρχή σελίδας ---------- */
-.archi { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); min-height: min(720px, calc(100vh - 110px)); }
+.archi { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); min-height: min(max(720px, 37.5vw), 62vw, calc(100vh - 110px)); background: #2f4639; }
 .archi-keimeno {
+  position: relative; z-index: 2;
   display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 28px;
   padding: 64px 24px 64px max(var(--plai), calc((100vw - 1240px) / 2));
 }
 .archi-keimeno p, .archi-apli p { font-size: clamp(1.1875rem, 1.6vw, 1.375rem); line-height: 1.5; max-width: 27em; }
-.archi-keimeno h1 { font-size: clamp(2.4rem, 4.4vw, 3.9rem); }
-.archi-eikona { position: relative; min-height: 360px; }
-.archi-eikona img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Το min() μικραίνει τον τίτλο όσο χρειάζεται για να χωράει η λέξη «Ταπητοκαθαριστήρια» */
+.archi-keimeno h1 { font-size: min(clamp(2.4rem, 4.4vw, 3.9rem), calc((49vw - 24px) / 10)); }
+.archi-keimeno h1, .archi-keimeno p { color: #fff; }
+/* Η φωτογραφία πιάνει όλο το πλαίσιο, το σκούρο πράσινο πέπλο κρατάει τα γράμματα ευανάγνωστα */
+.archi-eikona { position: absolute; inset: 0; }
+.archi-eikona::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(36,56,46,.9) 0, rgba(36,56,46,.86) 38%, rgba(36,56,46,.6) 52%, rgba(36,56,46,0) 72%);
+}
+.archi-eikona img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 75%; }
 
-.archi-apli { padding: clamp(56px, 8vw, 112px) var(--plai) clamp(48px, 7vw, 96px); }
-.archi-apli .plaisio { display: grid; gap: 28px; justify-items: start; }
+/* Πάνω στο σκούρο πράσινο το κουμπί γίνεται ανοιχτό, για να ξεχωρίζει */
+.archi .koumpi { background: var(--lefko); color: var(--prasino-hover); }
+.archi .koumpi:hover { background: var(--prasino); }
+.archi :focus-visible { outline-color: #fff; }
+.archi.krossia::after { background: repeating-linear-gradient(90deg, #2f4639 0 4px, transparent 4px 12px); }
+
+.archi-apli { padding: clamp(56px, 5vw, 72px) var(--plai) clamp(48px, 4.4vw, 64px); }
+.archi-apli .plaisio { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; justify-items: start; }
 .archi-apli h1 { max-width: 15em; }
 
 /* ---------- Απλώστρα: τι καθαρίζουμε ---------- */
@@ -111,7 +142,8 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 .anoixto { background: var(--prasino-anoixto); }
 .dyo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
 .dyo.xartis-dexia { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
-.stoiva { display: grid; gap: 24px; justify-items: start; }
+.stoiva { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: start; }
+.stoiva h2 { max-width: 100%; }
 .xartis { width: 100%; height: auto; }
 .xartis text { font-family: inherit; fill: var(--keimeno); font-weight: 750; font-size: 32px; }
 .xartis .mikro { font-size: 25px; font-weight: 550; }
@@ -133,9 +165,9 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 
 /* ---------- Επικοινωνία ---------- */
 .epikoinonia { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px clamp(40px, 6vw, 96px); align-items: start; }
-.til { display: block; width: fit-content; font-size: clamp(2.4rem, 5.4vw, 4.25rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--prasino-skouro); text-decoration: none; white-space: nowrap; }
+.til { display: block; width: fit-content; font-size: min(clamp(2.4rem, 5.4vw, 4.25rem), calc((100vw - 2 * var(--plai)) / 6.4)); font-weight: 800; letter-spacing: -.03em; word-spacing: .1em; line-height: 1.15; color: var(--prasino-skouro); text-decoration: none; white-space: nowrap; }
 .til:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .15em; }
-.tilefona { margin: 0; display: grid; gap: 18px; }
+.tilefona { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .tilefona dt { font-weight: 750; }
 .tilefona dd { margin: 0; }
 .stoixeia { margin: 0; }
@@ -143,7 +175,7 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 .stoixeia div:first-child { padding-top: 0; }
 .stoixeia div:last-child { border-bottom: 0; }
 .stoixeia dt { font-weight: 750; }
-.stoixeia dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.stoixeia dd { margin: 2px 0 0; overflow-wrap: anywhere; text-wrap: pretty; }
 
 /* ---------- Σελίδα υπηρεσιών ---------- */
 .ypiresies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px clamp(32px, 5vw, 72px); }
@@ -151,8 +183,13 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 .ypiresies h2 { font-size: clamp(1.6rem, 2.6vw, 2.125rem); margin-top: 10px; }
 
 .mazi { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(32px, 5vw, 72px); }
-.mazi article { display: grid; gap: 12px; align-content: start; }
+.mazi article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
 .mazi img { width: min(100%, 280px); margin-bottom: 12px; }
+/* Στην Αρχική: φύλαξη και επιδιορθώσεις δίπλα δίπλα, κάτω από τον χάρτη */
+.mazi.dyo-mazi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dyo-mazi article { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); column-gap: 28px; align-items: center; }
+.dyo-mazi img { width: 100%; margin: 0; }
+.dyo-mazi p { margin-top: 8px; }
 
 .erotiseis { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 36px clamp(40px, 6vw, 96px); align-items: start; }
 .erotiseis .stoixeia div { padding: 24px 0; }
@@ -162,13 +199,13 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 
 /* ---------- Σελίδα σχετικά ---------- */
 .istoria { list-style: none; margin: 0; padding: 0; }
-.istoria li { position: relative; display: grid; grid-template-columns: minmax(0, 5.2em) minmax(0, 1fr); column-gap: 72px; padding-bottom: 56px; }
+.istoria li { position: relative; display: grid; grid-template-columns: minmax(0, 9.4em) minmax(0, 1fr); column-gap: 64px; padding-bottom: 56px; }
 .istoria li:last-child { padding-bottom: 0; }
-.istoria li::before { content: ""; position: absolute; left: calc(5.2em + 34px); top: 14px; width: 18px; height: 18px; border-radius: 50%; background: var(--prasino-skouro); translate: -50% 0; }
-.istoria li:not(:last-child)::after { content: ""; position: absolute; left: calc(5.2em + 34px); top: 40px; bottom: -6px; border-left: 4px dotted #a9c5a8; translate: -50% 0; }
+.istoria li::before { content: ""; position: absolute; left: calc(9.4em + 30px); top: 14px; width: 18px; height: 18px; border-radius: 50%; background: var(--prasino-skouro); translate: -50% 0; }
+.istoria li:not(:last-child)::after { content: ""; position: absolute; left: calc(9.4em + 30px); top: 40px; bottom: -6px; border-left: 4px dotted #a9c5a8; translate: -50% 0; }
 .istoria h2 { font-size: 1.875rem; line-height: 1.3; }
 .istoria p { padding-top: 6px; }
-.dyo.psila { align-items: start; }
+.dyo.psila { align-items: start; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 .dyo.psila .foto { position: sticky; top: 112px; aspect-ratio: 10 / 9; }
 
 /* ---------- Κάλεσμα στο τέλος ---------- */
@@ -176,13 +213,52 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 .kalesma h2 { max-width: 15em; }
 
 /* ---------- Υποσέλιδο ---------- */
-.yposelido { background: var(--prasino-skouro); color: #fff; padding: 48px var(--plai); }
-.yposelido .plaisio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; }
-.yposelido strong { font-size: 1.1875rem; }
-.yposelido a { text-underline-offset: .25em; }
-.yposelido p + p { margin-top: 4px; }
+.yposelido { position: relative; background: var(--prasino-skouro); color: #fff; font-size: 1.0625rem; }
+/* Κρόσσια στο πάνω μέρος, πάνω από το φόντο της προηγούμενης ενότητας */
+.yposelido::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26px;
+  background: repeating-linear-gradient(90deg, var(--prasino-skouro) 0 4px, transparent 4px 12px);
+}
+.yposelido-stiles, .yposelido-telos { padding-inline: var(--plai); }
+.yposelido-stiles {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr) minmax(0, .95fr) minmax(0, 1.45fr);
+  gap: 40px clamp(28px, 4vw, 64px); max-width: calc(1240px + 2 * var(--plai)); padding-block: 60px 52px;
+}
+.yposelido strong { font-size: min(1.375rem, calc((100vw - 2 * var(--plai)) / 10)); line-height: 1.25; }
+.yposelido-onoma p + p { margin-top: 12px; }
+.yposelido h2 { margin-bottom: 12px; font-size: 1.1875rem; font-weight: 750; line-height: 1.3; letter-spacing: -.01em; }
+.yposelido ul { list-style: none; margin: 0; padding: 0; }
+.yposelido a { display: inline-block; padding-block: 4px; text-decoration: none; }
+.yposelido a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.yposelido :focus-visible { outline-color: #fff; }
+.yposelido .yposelido-til { padding-top: 0; font-size: min(1.75rem, calc((100vw - 2 * var(--plai)) / 6.4)); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+.yposelido-orario { padding-block: 4px 14px; }
+.yposelido .yposelido-syndesmoi a { display: inline-flex; align-items: flex-start; gap: 10px; }
+.yposelido-syndesmoi span { min-width: 0; overflow-wrap: anywhere; }
+.yposelido-syndesmoi svg { flex: none; width: 1.3em; height: 1.3em; margin-top: .15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.yposelido-telos { background: var(--prasino-hover); padding-block: 16px; font-size: 1rem; }
+.yposelido-telos .plaisio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; }
 
 .bara-klisis { display: none; }
+
+/* ---------- Βελάκι για την αρχή της σελίδας ----------
+   Η στήλη ξεκινάει πιο κάτω από την πρώτη οθόνη, οπότε το βελάκι
+   φαίνεται μόνο αφού κατέβει ο επισκέπτης. Δουλεύει χωρίς JavaScript. */
+body { position: relative; }
+.pano {
+  position: absolute; z-index: 15; right: 12px; top: min(150vh, 100% - 150px); bottom: 70px;
+  display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;
+}
+.pano a {
+  position: sticky; bottom: 20px; pointer-events: auto;
+  display: grid; place-items: center; width: 52px; height: 52px;
+  background: var(--prasino-skouro); color: #fff; border: 2px solid var(--lefko); border-radius: 14px;
+  transition: background-color .2s;
+}
+.pano a:hover { background: var(--prasino-hover); }
+/* Διπλό περίγραμμα για το πληκτρολόγιο: φαίνεται και στα ανοιχτά φόντα και στο πράσινο υποσέλιδο */
+.pano a:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px var(--keimeno); }
+.pano svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1080px) {
@@ -193,6 +269,13 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
   html { scroll-padding-top: 142px; }
   .logo { padding: 0; }
   .logo img { width: 212px; }
+  .yposelido-stiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dyo-mazi article { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .dyo-mazi img { width: min(100%, 240px); }
+
+  /* Η χρονολογία μπαίνει πάνω από το κείμενο, για να μη στενεύει */
+  .istoria li { grid-template-columns: minmax(0, 1fr); padding-left: 40px; padding-bottom: 40px; }
+  .istoria li::before, .istoria li:not(:last-child)::after { left: 9px; }
 }
 
 /* ---------- Κινητό ---------- */
@@ -201,27 +284,37 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
   html { scroll-padding-top: 16px; }
   .kefalida { position: static; }
   .til-kefalidas { display: none; }
-  .menou { justify-content: space-between; gap: 10px; }
+  .menou { flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
   .menou a { font-size: clamp(.875rem, 4vw, 1rem); }
 
   .archi { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .archi-keimeno { padding: 44px var(--plai) 40px; gap: 22px; }
-  .archi-eikona { min-height: 0; aspect-ratio: 1 / 1; }
+  .archi-keimeno { padding: 44px var(--plai) 0; gap: 22px; }
+  .archi-keimeno h1 { font-size: min(2.4rem, calc((100vw - 2 * var(--plai)) / 10.2)); }
+  .archi-eikona { position: relative; aspect-ratio: 1 / 1; margin-top: -36px; }
+  .archi-eikona::after { background: linear-gradient(180deg, #2f4639 0, rgba(47,70,57,.55) 16%, rgba(47,70,57,0) 36%); }
   .archi-apli .plaisio { gap: 22px; }
 
   .aplostra { margin-top: 32px; row-gap: 20px; }
-  .aplostra a { font-size: clamp(.875rem, 4vw, 1rem); }
-  .yposelido a { display: inline-block; padding-block: 9px; }
-  .yposelido p + p { margin-top: 0; }
-  .dyo, .dyo.xartis-dexia, .epikoinonia, .ypiresies, .mazi, .kritikes, .erotiseis { grid-template-columns: minmax(0, 1fr); }
+  .aplostra a { font-size: min(clamp(.875rem, 4vw, 1rem), 5vw); }
+  /* Στο κινητό μένουν μόνο το όνομα και η επικοινωνία, για να είναι μικρό το υποσέλιδο */
+  .yposelido-stiles { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 40px 28px; }
+  .yposelido nav { display: none; }
+  .yposelido a { padding-block: 8px; }
+  .yposelido h2 { margin-bottom: 6px; }
+  .dyo, .dyo.xartis-dexia, .dyo.psila, .epikoinonia, .ypiresies, .mazi, .mazi.dyo-mazi, .kritikes, .erotiseis { grid-template-columns: minmax(0, 1fr); }
+  .mazi.dyo-mazi { margin-top: 40px; row-gap: 28px; }
+  /* Με μεγάλα γράμματα το κείμενο κατεβαίνει κάτω από το σκίτσο, αντί να στριμώχνεται */
+  .dyo-mazi article { display: flex; flex-wrap: wrap; gap: 12px 18px; }
+  .dyo-mazi img { flex: none; width: 104px; }
+  .dyo-mazi div { flex: 1 1 8.5em; min-width: 0; }
+  .dyo-mazi h3 { font-size: 1.25rem; }
+  .dyo-mazi p { margin-top: 4px; }
   .kritikes .megali { grid-column: auto; }
   .ypiresies { row-gap: 52px; }
   .xartis text { font-size: 40px; }
   .xartis .mikro { font-size: 34px; }
   .dyo.psila .foto { position: static; }
 
-  .istoria li { grid-template-columns: minmax(0, 1fr); padding-left: 40px; padding-bottom: 40px; }
-  .istoria li::before, .istoria li:not(:last-child)::after { left: 9px; }
   .istoria h2 { font-size: 1.625rem; }
 
   /* Το κουμπί κλήσης μένει πάντα στο κάτω μέρος της οθόνης */
@@ -231,6 +324,10 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
     background: var(--lefko); border-top: 1px solid var(--grammi);
   }
   .bara-klisis .koumpi { width: 100%; }
+  /* Το βελάκι στέκεται πάνω από τη μπάρα κλήσης */
+  .pano { bottom: 0; }
+  .pano a { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .yposelido-telos { padding-right: 76px; }
 
   /* Στην κορυφή φαίνεται ήδη το κουμπί της σελίδας, οπότε η μπάρα εμφανίζεται
      με την κύλιση. Σε παλιότερους browsers φαίνεται πάντα. */
@@ -241,6 +338,11 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
       animation-range: 300px 420px;
     }
   }
+}
+
+/* Μεγάλα γράμματα ή μεγέθυνση στο κινητό: το μενού γίνεται δύο σειρές, στοιχισμένες αριστερά */
+@media (max-width: 19em) {
+  .menou { justify-content: flex-start; gap: 0 1.3em; }
 }
 
 @keyframes emfanisi {
